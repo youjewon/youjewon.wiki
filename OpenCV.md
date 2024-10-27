@@ -255,3 +255,91 @@ int main() {
 
 ![image](https://github.com/user-attachments/assets/0bff50e7-247a-4596-adc6-4e8bc2c3fa34)
 
+# 4. 객체 검출 및 추적 예제
+
+### Haar Cascade 얼굴 검출
+```cpp
+#include <opencv2/opencv.hpp>
+
+int main() {
+    // Haar Cascade 파일 로드
+    cv::CascadeClassifier face_cascade;
+    if (!face_cascade.load("haarcascade_frontalface_default.xml")) {
+        std::cerr << "Error loading cascade file" << std::endl;
+        return -1;
+    }
+
+    // 이미지 로드
+    cv::Mat img = cv::imread("face.jpg");
+    if (img.empty()) {
+        std::cerr << "Could not read the image" << std::endl;
+        return 1;
+    }
+
+    cv::Mat resized_img;
+    cv::resize(img, resized_img, cv::Size(600, 600));
+
+    // 얼굴 검출
+    std::vector<cv::Rect> faces;
+    face_cascade.detectMultiScale(resized_img, faces, 1.1, 4);
+
+    // 얼굴 위치에 사각형 그리기
+    for (size_t i = 0; i < faces.size(); i++) {
+        cv::rectangle(resized_img, faces[i], cv::Scalar(255, 0, 0), 2); // 파란색 사각형
+    }
+
+    // 얼굴 검출 결과 보여주기
+    cv::imshow("Detected Faces", resized_img);
+    cv::waitKey(0);
+    return 0;
+}
+
+```
+![image](https://github.com/user-attachments/assets/86ff7632-2cbb-44c2-b72a-210d11a63555)
+
+
+### 실시간 열굴 검출 예제
+
+```cpp
+#include <opencv2/opencv.hpp>
+
+int main() {
+    // Haar Cascade 파일 로드
+    cv::CascadeClassifier face_cascade;
+    if (!face_cascade.load("haarcascade_frontalface_default.xml")) {
+        std::cerr << "Error loading cascade file" << std::endl;
+        return -1;
+    }
+
+    // 웹캠 열기
+    cv::VideoCapture cap(0); // 0은 기본 웹캠
+    if (!cap.isOpened()) {
+        std::cerr << "Error: Could not open camera" << std::endl;
+        return -1;
+    }
+
+    cv::Mat frame;
+    while (true) {
+        cap >> frame; // 웹캠으로부터 프레임 읽기
+        if (frame.empty()) break;
+
+        // 얼굴 검출
+        std::vector<cv::Rect> faces;
+        face_cascade.detectMultiScale(frame, faces, 1.1, 4);
+
+        // 얼굴 위치에 사각형 그리기
+        for (size_t i = 0; i < faces.size(); i++) {
+            cv::rectangle(frame, faces[i], cv::Scalar(255, 0, 0), 2); // 파란색 사각형
+        }
+
+        // 결과 보여주기
+        cv::imshow("Live Face Detection", frame);
+
+        if (cv::waitKey(30) >= 0) break; // ESC 키를 누르면 종료
+    }
+
+    return 0;
+}
+
+```
+
