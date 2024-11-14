@@ -80,6 +80,28 @@ str1.replace(0, 2, "Hello");  // "안녕하세요"의 앞 2글자를 "Hello"로 
 ```cpp
 str1.erase(0, 2);  // 앞 2글자를 제거
 ```
+### 여러줄을 입력을 하나의 std::string 에 저장
+std::getline 메소드를 사용해서 여러줄의 문자를 한 std::string에 저장이 가능하다.
 
+```cpp
+#include <iostream>
+#include <string>
 
+int main() {
+    std::string multiLineInput;
+    std::string line;
+
+    std::cout << "여러 줄의 텍스트를 입력하세요 (빈 줄 입력 시 종료):" << std::endl;
+    while (true) {
+        std::getline(std::cin, line);
+        if (line.empty()) { // 빈 줄이 입력되면 종료
+            break;
+        }
+        multiLineInput += line + '\n'; // 줄바꿈 추가
+    }
+
+    std::cout << "\n입력된 텍스트:\n" << multiLineInput << std::endl;
+    return 0;
+}
+```
 
