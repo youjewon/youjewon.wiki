@@ -34,7 +34,15 @@
     </ul>
 
 <h1> ✨ 자료구조 & 알고리즘 정리 </h1>
+    <ul>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
 
+    </ul>
 <h1> 🛠️ 임베디드 정리 </h1>
 
 <h1> 🕹️ 백준 문제풀이 모음 </h1>
