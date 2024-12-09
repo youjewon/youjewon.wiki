@@ -28,8 +28,8 @@
         <li><a href="https://github.com/youjewon/youjewon/wiki/5.-%ED%8F%AC%EC%9D%B8%ED%84%B0-%EB%B0%8F-%EC%B0%B8%EC%A1%B0%EC%9E%90"> 포인터 및 참조</a> 
 </li>
         <li><a href="https://github.com/youjewon/youjewon/wiki/6.-%ED%81%B4%EB%9E%98%EC%8A%A4"> 클래스 </a> </li>
-        <li><a href="https://github.com/youjewon/youjewon/wiki/7.-%ED%85%9C%ED%94%8C%EB%A6%BF-&-%EA%B5%AC%EC%A1%B0%EC%B2%B4"> 탬플릿 & 구조</a> </li>
-        <li><a href="https://github.com/youjewon/youjewon/wiki/8.-STL-Standard-Template-Library"> STL 라이브러리 정</a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/7.-%ED%85%9C%ED%94%8C%EB%A6%BF-&-%EA%B5%AC%EC%A1%B0%EC%B2%B4"> 탬플릿 & 구조 </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/8.-STL-Standard-Template-Library"> STL 라이브러리 정리</a> </li>
         <li><a href="https://github.com/youjewon/youjewon/wiki/9.%ED%8C%8C%EC%9D%BC-%EC%9E%85%EC%B6%9C%EB%A0%A5"> 파일 입출력 </a> </li>
     </ul>
 
