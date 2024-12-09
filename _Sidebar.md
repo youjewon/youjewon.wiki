@@ -35,13 +35,13 @@
 
 <h1> ✨ 자료구조 & 알고리즘 정리 </h1>
     <ul>
-        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
-        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
-        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
-        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
-        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
-        <li><a href="https://github.com/youjewon/youjewon/wiki/1.-%EC%9E%85%EC%B6%9C%EB%A0%A5--iostream"> 압출력 iostream </a> </li>
-
+        <li><a href="https://github.com/youjewon/youjewon/wiki/CPP--_Array"> Array </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/CPP_Linked-List"> LinkedList </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/CPP_String"> String </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/CPP_Stack"> Stack </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/CPP_Queue"> Queue </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/CPP_Tree"> Tree </a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/CPP_Graph"> Graph </a> </li>
     </ul>
 <h1> 🛠️ 임베디드 정리 </h1>
 
