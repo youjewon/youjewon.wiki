@@ -44,5 +44,12 @@
         <li><a href="https://github.com/youjewon/youjewon/wiki/CPP_Graph"> Graph </a> </li>
     </ul>
 <h1> 🛠️ 임베디드 정리 </h1>
+    <ul>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/RTOS_1"> RTOS_1</a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/RTOS_2"> RTOS_2</a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/RTOS_3"> RTOS_3</a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/RTOS_4"> RTOS_4</a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/RTOS_5"> RTOS_5</a> </li>
+    </ul>
 
 <h1> 🕹️ 백준 문제풀이 모음 </h1>
