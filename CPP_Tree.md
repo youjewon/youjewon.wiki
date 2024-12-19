@@ -138,4 +138,266 @@ int main() {
 
 
 # B-Tree & B+Tree
+균형잡힌 다진 트리로 데이터 베이스 및 파일 시스템에서 효율적으로 데이터를 저장하고 검색하기 위해 사용됨
+B-Tree는 데이터를 정렬된 방식으로 저장하며, 빠른 검색, 삽입, 삭제를 보장함
+
+## B-Tree 특징
+1. 균형 유지
+    * 루트에서 리프 노드까지의 경로는 항상 같은 길이로 유지
+    * 이는 트리가 한쪽으로 치우치지 않도록 보장하여, 검색/삽입/삭제 시 시간 복잡도를 줄임
+2. 노드의 키(Key)
+    * 각 노드는 여러 키(데이터)를 포함하며, 키는 오름차순으로 정렬됨
+    * 노드에는 최대 M - 1개의 키가 있을 수 있음 (M은 차수)
+3. 차수(Order)
+    * B-Tree의 차수 M은 각 노드가 가질 수 있는 최대 자식 수를 나타냄
+    * 노드는 최소 [ M/2 ] - 1 개의 키와 [ M/2 ] 개의 자식을 가져야함
+4. 노드의 자식
+    * 노드에 있는 키와 자식은 특정 관계를 만족함
+    * k1 k2 k3 가 키라면
+        * 왼쪽 자식은 k1 보다 작고
+        * 가운데 자식 k1 보다 크거나 같고 k2보단 작다
+        * 오른쪽 자식은 k3 보다 크다
+5. 삽입 / 삭제 시 균형
+    * 삽입 또는 삭제 시 트리가 자동으로 균형을 유지하도록 조정함
+
+# 구현
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class BTreeNode {
+public:
+    vector<int> keys;
+    vector<BTreeNode*> children;
+    bool isLeaf;
+
+    BTreeNode(bool isLeaf) : isLeaf(isLeaf) {}
+
+    void traverse() {
+        int i;
+        for (i = 0; i < keys.size(); i++) {
+            if (!isLeaf) {
+                children[i]->traverse();
+            }
+            cout << keys[i] << " ";
+        }
+        if (!isLeaf) {
+            children[i]->traverse();
+        }
+    }
+};
+
+class BTree {
+    BTreeNode* root;
+    int t;  // 최소 차수
+public:
+    BTree(int t) : root(nullptr), t(t) {}
+
+    void traverse() {
+        if (root) {
+            root->traverse();
+        }
+    }
+
+    void insert(int key) {
+        // 간단한 삽입 구현 예제
+        if (!root) {
+            root = new BTreeNode(true);
+            root->keys.push_back(key);
+        } else {
+            // 루트에 공간이 있는 경우
+            root->keys.push_back(key);
+            sort(root->keys.begin(), root->keys.end());
+        }
+    }
+};
+
+int main() {
+    BTree btree(3); // 최소 차수 3
+    btree.insert(10);
+    btree.insert(20);
+    btree.insert(5);
+    btree.insert(6);
+
+    cout << "Traversal of B-Tree: ";
+    btree.traverse(); // 5 6 10 20
+    return 0;
+}
+
+```
+
+## B+Tree
+B-Tree의 확장판으로 데이터는 리프 노드에만 저장되며, 내부 노드는 데이터 키만 포함함
+
+### 구성 
+1. 리프 노드
+    * 데이터 키와 실제 데이터를 저장하며, 순서대로 정렬
+    * 리프 노드끼리는 연결 리스트로 연결되어 범위 탐색에 용이함
+2. 내부 노드
+    * 데이터 키만 저장하여 경로 탐색을 빠르게 함
+3. 특징
+    * 리프 노드에서만 데이터를 저장하므로 트리의 깊이가 얕음
+    * 범위 탐색이 쉽도록 리프노드가 연결 리스트로 연결되어 있습니다.
+
+## 구현
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <queue>
+using namespace std;
+
+// Node 구조체 정의
+class BPTreeNode {
+public:
+    vector<int> keys;                // 키 목록
+    vector<BPTreeNode*> children;    // 자식 노드 목록
+    BPTreeNode* next;                // 리프 노드의 다음 노드 포인터
+    bool isLeaf;                     // 리프 노드 여부
+
+    BPTreeNode(bool leaf) : isLeaf(leaf), next(nullptr) {}
+};
+
+class BPTree {
+private:
+    int t;  // 최소 차수
+    BPTreeNode* root;
+
+    // 노드 탐색
+    BPTreeNode* searchNode(BPTreeNode* node, int key) {
+        if (node == nullptr) return nullptr;
+        int i = 0;
+        while (i < node->keys.size() && key > node->keys[i]) i++;
+        if (node->isLeaf) return node;
+        return searchNode(node->children[i], key);
+    }
+
+    // 리프 노드 삽입
+    void insertIntoLeaf(BPTreeNode* leaf, int key) {
+        auto it = lower_bound(leaf->keys.begin(), leaf->keys.end(), key);
+        leaf->keys.insert(it, key);
+    }
+
+    // 노드 분할
+    void splitNode(BPTreeNode* parent, BPTreeNode* node, int index) {
+        int mid = node->keys.size() / 2;
+        BPTreeNode* newNode = new BPTreeNode(node->isLeaf);
+        newNode->keys.assign(node->keys.begin() + mid, node->keys.end());
+        node->keys.resize(mid);
+
+        if (!node->isLeaf) { // 내부 노드
+            newNode->children.assign(node->children.begin() + mid + 1, node->children.end());
+            node->children.resize(mid + 1);
+        } else { // 리프 노드
+            newNode->next = node->next;
+            node->next = newNode;
+        }
+
+        parent->children.insert(parent->children.begin() + index + 1, newNode);
+        parent->keys.insert(parent->keys.begin() + index, newNode->keys[0]);
+    }
+
+    // 삽입 재귀 함수
+    void insertNonFull(BPTreeNode* node, int key) {
+        if (node->isLeaf) {
+            insertIntoLeaf(node, key);
+        } else {
+            int i = node->keys.size() - 1;
+            while (i >= 0 && key < node->keys[i]) i--;
+            i++;
+            if (node->children[i]->keys.size() == 2 * t - 1) {
+                splitNode(node, node->children[i], i);
+                if (key > node->keys[i]) i++;
+            }
+            insertNonFull(node->children[i], key);
+        }
+    }
+
+    // 루트 분할
+    void splitRoot() {
+        BPTreeNode* newRoot = new BPTreeNode(false);
+        BPTreeNode* oldRoot = root;
+        int mid = oldRoot->keys.size() / 2;
+
+        BPTreeNode* newNode = new BPTreeNode(oldRoot->isLeaf);
+        newNode->keys.assign(oldRoot->keys.begin() + mid, oldRoot->keys.end());
+        oldRoot->keys.resize(mid);
+
+        if (!oldRoot->isLeaf) {
+            newNode->children.assign(oldRoot->children.begin() + mid + 1, oldRoot->children.end());
+            oldRoot->children.resize(mid + 1);
+        } else {
+            newNode->next = oldRoot->next;
+            oldRoot->next = newNode;
+        }
+
+        newRoot->keys.push_back(newNode->keys[0]);
+        newRoot->children.push_back(oldRoot);
+        newRoot->children.push_back(newNode);
+
+        root = newRoot;
+    }
+
+public:
+    BPTree(int t) : t(t), root(nullptr) {}
+
+    // 삽입
+    void insert(int key) {
+        if (!root) {
+            root = new BPTreeNode(true);
+            root->keys.push_back(key);
+            return;
+        }
+        if (root->keys.size() == 2 * t - 1) {
+            splitRoot();
+        }
+        insertNonFull(root, key);
+    }
+
+    // 데이터 검색
+    bool search(int key) {
+        BPTreeNode* node = searchNode(root, key);
+        if (!node) return false;
+        return find(node->keys.begin(), node->keys.end(), key) != node->keys.end();
+    }
+
+    // 리프 노드 출력
+    void printLeaves() {
+        BPTreeNode* node = root;
+        while (node && !node->isLeaf) {
+            node = node->children[0];
+        }
+        while (node) {
+            for (int key : node->keys) {
+                cout << key << " ";
+            }
+            node = node->next;
+        }
+        cout << endl;
+    }
+};
+
+int main() {
+    BPTree bpt(3); // 최소 차수 3
+    bpt.insert(10);
+    bpt.insert(20);
+    bpt.insert(5);
+    bpt.insert(6);
+    bpt.insert(12);
+    bpt.insert(30);
+    bpt.insert(7);
+    bpt.insert(17);
+
+    cout << "Leaf nodes: ";
+    bpt.printLeaves(); // 리프 노드 출력: 5 6 7 10 12 17 20 30
+
+    cout << "Search 12: " << (bpt.search(12) ? "Found" : "Not Found") << endl;
+    cout << "Search 15: " << (bpt.search(15) ? "Found" : "Not Found") << endl;
+
+    return 0;
+}
+
+```
 
