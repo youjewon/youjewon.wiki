@@ -53,5 +53,10 @@
     </ul>
 
 <h1> 🎥 영상처리 OpenCv </h1>
+    <ul>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/OpenCV"> OpenCV</a> </li>
+    </ul>
+
+
 
 <h1> 🕹️ 백준 문제풀이 모음 </h1>
