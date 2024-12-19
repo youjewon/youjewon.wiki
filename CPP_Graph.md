@@ -52,3 +52,72 @@
 ### 단점
 * 공간 복잡도 : 모든 정점을 저장하고 관리해야 하므로 큰 그래프에서는 메모리를 많이 차지할 수 있음.
 * 복잡한 구현 : 탐색, 경로 찾기 알고리즘이 복잡해 구현이 까다로움
+
+## 구현
+```cpp
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+
+class Graph {
+private:
+    unordered_map<int, vector<int>> adjList; // 인접 리스트 표현
+
+public:
+    // 간선 추가 (무방향 그래프)
+    void addEdge(int u, int v) {
+        adjList[u].push_back(v);
+        adjList[v].push_back(u); // 방향 그래프의 경우 제거
+    }
+
+    // 그래프 출력
+    void printGraph() {
+        for (const auto& pair : adjList) {
+            cout << pair.first << ": ";
+            for (int neighbor : pair.second) {
+                cout << neighbor << " ";
+            }
+            cout << endl;
+        }
+    }
+
+    // DFS 탐색
+    void dfs(int start) {
+        unordered_map<int, bool> visited;
+        dfsHelper(start, visited);
+        cout << endl;
+    }
+
+private:
+    void dfsHelper(int node, unordered_map<int, bool>& visited) {
+        if (visited[node]) return;
+        visited[node] = true;
+        cout << node << " ";
+
+        for (int neighbor : adjList[node]) {
+            if (!visited[neighbor]) {
+                dfsHelper(neighbor, visited);
+            }
+        }
+    }
+};
+
+int main() {
+    Graph g;
+    g.addEdge(1, 2);
+    g.addEdge(1, 3);
+    g.addEdge(2, 4);
+    g.addEdge(3, 4);
+    g.addEdge(4, 5);
+
+    cout << "Graph Representation:" << endl;
+    g.printGraph();
+
+    cout << "\nDFS from node 1: ";
+    g.dfs(1);
+
+    return 0;
+}
+
+```
