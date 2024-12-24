@@ -59,7 +59,7 @@ begin() 문자열의 첫번째 문자를 가르키는 반복자(iterator 포인�
 end() 문자열의 마지막의 바로 다음을 가르키는 반복자(iterator 포인터)를 반환
 ```cpp
 std::string str = "ABC";
-str.begin(); // 1
+str.begin(); // 0
 str.end(); // 2
 ```
 
