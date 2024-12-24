@@ -47,6 +47,7 @@ char ch2 = str1.at(2);         // '하'를 가져옴
 front() 함수를 사용하여 문자열의 첫번째 문자 반환
 
 back() 함수를 사용하여 문자열의 마지막 문자 반환
+
 ```cpp
 std::string str = "ABC";
 str.front(); // A
@@ -56,6 +57,12 @@ str.back(); // C
 begin() 문자열의 첫번째 문자를 가르키는 반복자(iterator 포인터)를 반환
 
 end() 문자열의 마지막의 바로 다음을 가르키는 반복자(iterator 포인터)를 반환
+```cpp
+std::string str = "ABC";
+str.begin(); // 1
+str.end(); // 2
+```
+
 
 ### 부분 문자열 추출
 substr() 메소드를 사용하여 문자열을 추출할 수 있음.
