@@ -80,6 +80,12 @@ str1.replace(0, 2, "Hello");  // "안녕하세요"의 앞 2글자를 "Hello"로 
 ```cpp
 str1.erase(0, 2);  // 앞 2글자를 제거
 ```
+* resize : 문자열의 (메모리) 크기 재설정
+```cpp
+str1.resize(n) // 크기 재설정후 빈자리 공백
+str1.resuze(n,'a') // 크기 재설정후 빈자리 'a'로 채움
+```
+
 ### 여러줄을 입력을 하나의 std::string 에 저장
 std::getline 메소드를 사용해서 여러줄의 문자를 한 std::string에 저장이 가능하다.
 
