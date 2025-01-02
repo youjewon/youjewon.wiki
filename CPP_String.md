@@ -130,4 +130,8 @@ int main() {
     return 0;
 }
 ```
-
+# 문자열 변환
+* std::stoi: 문자열을 int로 변환.
+* std::stof: 문자열을 float로 변환.
+* std::stod: 문자열을 double로 변환.
+* std::stoll: 문자열을 long long으로 변환.
