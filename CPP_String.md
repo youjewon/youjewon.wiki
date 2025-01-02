@@ -130,8 +130,31 @@ int main() {
     return 0;
 }
 ```
-# 문자열 변환
+### 문자열 변환
 * std::stoi: 문자열을 int로 변환.
 * std::stof: 문자열을 float로 변환.
 * std::stod: 문자열을 double로 변환.
 * std::stoll: 문자열을 long long으로 변환.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str1 = "3.14159";
+    string str2 = "9876543210";
+    
+    int i = stoi(str1);
+    float f = stof(str1);
+    double d = stod(str1);
+    long long ll = stoll(str2);
+    
+    cout << "int: " << i << endl;  // 출력: int: 3
+    cout << "float: " << f << endl;  // 출력: float: 3.14159
+    cout << "double: " << d << endl; // 출력: double: 3.14159
+    cout << "long long: " << ll << endl; // 출력: long long: 9876543210
+
+    return 0;
+}
+```
