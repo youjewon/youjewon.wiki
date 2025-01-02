@@ -12,5 +12,9 @@
     * CObject -> CCmdTarget -> CWinThread -> CWnd -> CView/CDialog 등
     * 대화형 창(Dialog) 기반과 문서/뷰(Documents/Viwe) 기반의 차이 이해
 
-### 실습_ "Hello, MFC!" 텍스트 출
+### 실습_ "Hello, MFC!" 텍스트 출력
+
+
+![image](https://github.com/user-attachments/assets/065b63cb-1aa9-4561-a1e9-95bf39a7a77c)
+
 
