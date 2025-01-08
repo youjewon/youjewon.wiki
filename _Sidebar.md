@@ -60,6 +60,8 @@
 <h1> 🖥️ MFC </h1>
     <ul>
         <li><a href="https://github.com/youjewon/youjewon/wiki/MFC_1"> MFC 1</a> </li>
+        <li><a href="https://github.com/youjewon/youjewon/wiki/MFC_Calculator"> MFC 1</a> </li>
+
     </ul>
 
 
