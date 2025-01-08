@@ -49,3 +49,6 @@ void CCalculatorDlg::OnBnClickedButtonAdd() {
     UpdateData(FALSE); // 결과 업데이트
 }
 ```
+
+# 결과 
+![image](https://github.com/user-attachments/assets/c4b49712-0394-4044-9212-60c302c3625f)
