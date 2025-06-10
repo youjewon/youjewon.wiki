@@ -50,10 +50,8 @@
         <li><a href="https://github.com/youjewon/youjewon/wiki/RTOS_3"> RTOS_3</a> </li>
         <li><a href="https://github.com/youjewon/youjewon/wiki/RTOS_4"> RTOS_4</a> </li>
         <li><a href="https://github.com/youjewon/youjewon/wiki/RTOS_5"> RTOS_5</a> </li>
-        ====================================================================================
-        <li><a href="미정"> 임베디드 </a> </li>
-       
-
+        =================
+        <li><a href="미정"> 임베디드</a></li>
     </ul>
 
 <h1> 🎥 영상처리 OpenCv </h1>
